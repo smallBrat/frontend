@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Explorer Knowledge Map View</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<style>
+.nav-bar { background: rgba(255,255,255,0.95); backdrop-filter: blur(8px); border-bottom: 2px solid #e5e7eb; padding: 12px 24px; position: sticky; top: 0; z-index: 1000; }
+.nav-container { max-width: 1400px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+.nav-title { font-weight: 700; font-size: 18px; color: #1f2937; }
+.nav-links { display: flex; gap: 8px; flex-wrap: wrap; }
+.nav-link { padding: 8px 16px; text-decoration: none; color: #4b5563; font-weight: 600; font-size: 14px; border-radius: 8px; transition: background 0.2s; }
+.nav-link:hover { background: #f3f4f6; color: #1f2937; }
+</style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "mint": "#BFFFC7",
+                        "sunny-yellow": "#FFF385",
+                        "candy-pink": "#FFD1DC",
+                        "scrapbook-tan": "#F5EFE6",
+                        "tape-blue": "#89CFF0"
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        @layer utilities {
+            .blob-1 { border-radius: 42% 58% 70% 30% / 45% 45% 55% 55%; }
+            .blob-2 { border-radius: 58% 42% 38% 62% / 51% 53% 47% 49%; }
+            .blob-3 { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }
+            .dashed-path {
+                background-image: radial-gradient(circle, #000 20%, transparent 20%);
+                background-position: top center;
+                background-size: 1px 12px;
+                background-repeat: repeat-y;
+            }
+            .mask-zigzag {
+                mask-image: linear-gradient(135deg, rgba(0,0,0,1) 0%, rgba(0,0,0,0.8) 100%);
+            }
+        }
+        body {
+            background-color: #FFFDF0;
+            background-image: radial-gradient(#E2E2E2 1.5px, transparent 1.5px);
+            background-size: 24px 24px;
+        }
+        .node-shadow {
+            box-shadow: 10px 10px 0px 0px rgba(0,0,0,1);
+        }
+        .scrapbook-card {
+            box-shadow: 15px 15px 0px 0px rgba(0,0,0,0.1);
+        }
+        .tape-header {
+            background-color: #89CFF0;
+            mask-image: url('data:image/svg+xml;utf8,<svg viewBox="0 0 100 20" xmlns="http://www.w3.org/2000/svg"><path d="M0 0 L10 20 L20 0 L30 20 L40 0 L50 20 L60 0 L70 20 L80 0 L90 20 L100 0 Z" fill="black"/></svg>');
+        }
+        .dashed-line-horizontal {
+            background-image: linear-gradient(to right, black 50%, transparent 50%);
+            background-size: 10px 2px;
+            background-repeat: repeat-x;
+        }
+    </style>
+</head>
+<body class="font-display overflow-hidden h-screen cursor-default">
+<nav class="nav-bar">
+<div class="nav-container">
+<span class="nav-title">Knowledge Synthesizer</span>
+<div class="nav-links">
+<a href="dashboard.html" class="nav-link">Dashboard</a>
+<a href="map.html" class="nav-link">Learning Map</a>
+<a href="insights.html" class="nav-link">Insights</a>
+<a href="resources.html" class="nav-link">Resources</a>
+<a href="chat.html" class="nav-link">Chat</a>
+<a href="challenge.html" class="nav-link">Challenges</a>
+</div>
+</div>
+</nav>
+<div class="fixed inset-0 pointer-events-none z-0">
+<span class="material-symbols-outlined absolute top-20 left-[15%] text-sunny-yellow text-4xl animate-pulse">star</span>
+<span class="material-symbols-outlined absolute top-[60%] left-[5%] text-candy-pink text-5xl rotate-12">lightbulb</span>
+<span class="material-symbols-outlined absolute bottom-20 right-[25%] text-mint text-6xl -rotate-12">auto_awesome</span>
+<span class="material-symbols-outlined absolute top-10 right-[10%] text-scrapbook-tan text-7xl opacity-50">shutter_speed</span>
+</div>
+<header class="fixed top-6 left-1/2 -translate-x-1/2 z-[100] w-full max-w-4xl px-4">
+<div class="bg-white border-4 border-black rounded-3xl p-3 flex items-center justify-between shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
+<div class="flex items-center gap-3">
+<div class="bg-sunny-yellow border-2 border-black p-2 rounded-xl rotate-[-4deg]">
+<span class="material-symbols-outlined font-black text-black">explore</span>
+</div>
+<span class="font-extrabold text-xl tracking-tight">MAP EXPLORER</span>
+</div>
+<div class="flex gap-4 items-center">
+<div class="hidden md:flex bg-mint border-2 border-black px-4 py-1 rounded-full font-bold text-sm">
+                    LEVEL 12 MASTER
+                </div>
+<div class="size-10 bg-candy-pink border-2 border-black rounded-full overflow-hidden">
+<img alt="Mascot" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAPoHmWowLwejOhs2Z2t_pFumhPIl2wTpYSxB2qnk20InUKvgrq8JRf93bBE13unJiv9_7hRoed_i34bvMarnL3dbPxjz5UDLp7IHbnVuEasyf8nT6P9VdGTEHlYeCRTorAYAGU2HxmoNMXD0Dl-fRf4hiazd-ITxvyKolor-z8_4JJnA0JtXchH9POgg6wz1W5xzgfsElI6vN_Of-yZY8eYKdUP1pj3vFc40W11tMgoL0lfsHrugfsiHK7hqGdD22T54cGKpstijSC"/>
+</div>
+</div>
+</div>
+</header>
+<main class="relative h-screen w-full flex items-center justify-center p-12">
+<div class="relative w-full max-w-5xl h-[70vh]">
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20 group">
+<div class="blob-1 bg-gradient-to-br from-sunny-yellow to-orange-200 border-4 border-black p-10 md:p-16 node-shadow hover:scale-105 transition-transform cursor-pointer relative">
+<div class="absolute -top-4 -right-4 bg-white border-2 border-black px-3 py-1 rounded-lg font-black text-xs rotate-12">TARGET!</div>
+<span class="material-symbols-outlined text-6xl mb-2 block text-black/80">rocket_launch</span>
+<h2 class="text-2xl md:text-3xl font-black text-black leading-none">Space<br/>Colonies</h2>
+</div>
+</div>
+<svg class="absolute inset-0 w-full h-full pointer-events-none z-0" xmlns="http://www.w3.org/2000/svg">
+<path d="M 500 350 Q 300 300 150 200" fill="transparent" stroke="black" stroke-dasharray="10 10" stroke-width="4"></path>
+<path d="M 500 350 Q 700 400 850 500" fill="transparent" stroke="black" stroke-dasharray="10 10" stroke-width="4"></path>
+<path d="M 500 350 Q 600 150 800 100" fill="transparent" stroke="black" stroke-dasharray="10 10" stroke-width="4"></path>
+</svg>
+<div class="absolute top-0 left-0 z-10">
+<div class="blob-2 bg-gradient-to-br from-mint to-teal-200 border-4 border-black p-8 node-shadow rotate-[-6deg] hover:rotate-0 transition-all cursor-pointer">
+<img alt="Physics Mascot" class="w-24 h-24 object-cover rounded-2xl border-2 border-black mb-4 mx-auto" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAj2VBYhAkTuHXCsvDptJR4F1JufgDJLupwRijKX4DnyUU66UxZFcvu_tCZ-_vC0P7QR42ekVREIrsEIINDSJqwUADfZHRjjcz40GY-uuVNocHf9GA5kc2T_BXioxtO8nFCEzJ_NyJLacdt1H_P2dj9C4j8R8KElg0duVlZ2lNSS0kXJqWGGRpq8bCkVKY8sLbQPy7MV09Rs7MIpqj1La3ncXZl2fjpLA8E98lglIB043AP_V2wBNdmgb8uW5YG1IK7CAcb6p27Kai9"/>
+<p class="font-black text-center text-lg">Gravity Fun</p>
+</div>
+</div>
+<div class="absolute bottom-10 right-20 z-10">
+<div class="blob-3 bg-gradient-to-br from-candy-pink to-purple-200 border-4 border-black p-10 node-shadow rotate-[8deg] hover:scale-110 transition-all cursor-pointer">
+<span class="material-symbols-outlined text-4xl block text-center mb-2">science</span>
+<p class="font-black text-center text-lg">Oxygen Pods</p>
+</div>
+</div>
+<div class="absolute top-10 right-10 z-10">
+<div class="bg-white border-4 border-black p-4 rounded-[2rem] node-shadow -rotate-3 hover:rotate-2 transition-transform cursor-pointer">
+<img alt="Biology Mascot" class="w-32 h-20 object-cover rounded-xl border-2 border-black mb-3" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCDPNyjkN20YjT_68pItK14Y5D6XU3xOjYeCRg0ikC4b7mYBrbAQnUEbF2CxIM2Xg8lfkAf4fkjKGyIOjDuAcW2Xsy3i9j48yoj_lwZS8thkrPHgdRM8b8WVSM2Xt2FEll1tisjZqdnn9Sw7QmjPQ4qGRKkV14Hm4gBGqbvRlN7nrFtqUZcxiloA_VEZ7UE0owZjUp5PVjOE_uNitymI_Eg-xxz8sAkcUlEJ34kfLxG9eAGPGFVy-TtERUIK53h1aqN8qyfd3_Ns2aG"/>
+<p class="font-black text-xs text-center uppercase">Micro-Farming</p>
+<div class="mt-2 flex justify-center">
+<span class="material-symbols-outlined text-sunny-yellow">star</span>
+<span class="material-symbols-outlined text-sunny-yellow">star</span>
+<span class="material-symbols-outlined text-slate-200">star</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+<aside class="fixed top-32 right-8 w-80 z-50">
+<div class="bg-scrapbook-tan border-4 border-black p-6 scrapbook-card relative overflow-hidden rotate-1">
+<div class="absolute -top-2 left-10 w-32 h-10 bg-tape-blue/80 border-2 border-black -rotate-2 flex items-center justify-center font-black text-xs tracking-tighter shadow-sm">
+                CURRENT QUEST
+            </div>
+<div class="absolute -top-2 right-4 w-20 h-8 bg-sunny-yellow/90 border-2 border-black rotate-3"></div>
+<div class="pt-8">
+<h3 class="text-3xl font-black leading-tight mb-4">Space Colony Survival</h3>
+<div class="bg-white/50 border-2 border-black border-dashed p-4 rounded-xl mb-6">
+<p class="text-sm font-bold text-slate-700 leading-relaxed italic">
+                        "If you were living on Mars, how would you grow your snacks? Unlock new insights to find out!"
+                    </p>
+</div>
+<div class="space-y-4 mb-8">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-full bg-mint border-2 border-black flex items-center justify-center">
+<span class="material-symbols-outlined text-sm font-black">check</span>
+</div>
+<span class="font-bold text-sm">Gravity Basics</span>
+</div>
+<div class="flex items-center gap-3 opacity-40">
+<div class="size-8 rounded-full bg-slate-200 border-2 border-slate-400 flex items-center justify-center">
+<span class="material-symbols-outlined text-sm font-black">lock</span>
+</div>
+<span class="font-bold text-sm">Oxygen Harvesting</span>
+</div>
+</div>
+<button class="w-full bg-black text-white py-4 rounded-2xl font-black text-lg hover:bg-slate-800 transition-colors flex items-center justify-center gap-2 group">
+                    BEGIN MINI-QUEST
+                    <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">bolt</span>
+</button>
+</div>
+<div class="absolute bottom-2 right-2 opacity-20 rotate-45">
+<span class="material-symbols-outlined text-5xl">draw</span>
+</div>
+</div>
+<div class="mt-6 bg-white border-4 border-black p-4 rounded-3xl scrapbook-card -rotate-2 flex items-center gap-4">
+<div class="size-16 shrink-0 bg-candy-pink border-2 border-black rounded-full overflow-hidden">
+<img alt="Explorer mascot" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBC2cbC0kbWUnxlHucO2rf7gJG--LWX3dom_HOEhc5gCpUnM3alGAttvMNpxONXdj_PY7Kq3Bd4FCDZQdJZBdJAoLZWTsrBdjslbuNHdXVrB1zcM-8ZnXfqOPGGn-EPLxBA8HO1z1S_KD3f-tHgwZ8XyDjwlPDHH74Cs05Qn_29GQTSKN8qW6xup1wwztG16C0YA0J0EMEttHtR-lblKQ4OEaK06ChB9DIvy3QdLsvljHy10tz_fp5kPZOqgyWrRbACEB4KocZOswo-"/>
+</div>
+<div>
+<p class="font-black text-xs text-slate-400 uppercase">Explorer Tip</p>
+<p class="font-bold text-sm">Collect 3 more stars to unlock the 'Rocket' badge!</p>
+</div>
+</div>
+</aside>
+<div class="fixed bottom-8 left-8 z-[100] flex gap-4">
+<button class="size-16 bg-white border-4 border-black rounded-2xl node-shadow flex items-center justify-center hover:-translate-y-1 transition-transform group">
+<span class="material-symbols-outlined text-3xl font-black group-hover:rotate-12 transition-transform">inventory_2</span>
+</button>
+<button class="px-8 bg-sunny-yellow border-4 border-black rounded-2xl node-shadow flex items-center gap-3 font-black text-lg hover:-translate-y-1 transition-transform">
+<span class="material-symbols-outlined text-2xl">auto_fix_high</span>
+            ASK AI GUIDE
+        </button>
+</div>
+
+</body></html>

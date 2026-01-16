@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Updated AI Learning Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "joy-pink": "#FFB7D5",
+                        "joy-blue": "#B2E2F2",
+                        "joy-yellow": "#FFD93D",
+                        "joy-purple": "#D4ADFC",
+                        "joy-green": "#6BCB77"
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        @layer utilities {
+            .collage-rotate-left { transform: rotate(-2deg); }
+            .collage-rotate-right { transform: rotate(1.5deg); }
+            .blob-shape { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+        }
+        body {
+            background-color: #fdfcf0;
+            background-image: radial-gradient(#FFB7D5 0.5px, transparent 0.5px), radial-gradient(#B2E2F2 0.5px, #fdfcf0 0.5px);
+            background-size: 20px 20px;
+            background-position: 0 0, 10px 10px;
+        }
+        .bubbly-shadow {
+            box-shadow: 8px 8px 0px 0px rgba(0,0,0,0.05);
+        }
+        .bubbly-shadow-sm {
+            box-shadow: 4px 4px 0px 0px rgba(0,0,0,0.1);
+        }
+        .card-overlap {
+            margin-top: -20px;
+            margin-left: -15px;
+        }
+        .gradient-border {
+            padding: 4px;
+            background: linear-gradient(135deg, #FFB7D5, #D4ADFC, #B2E2F2);
+            border-radius: 2rem;
+        }
+    </style>
+</head>
+<body class="font-display min-h-screen p-4 md:p-8">
+<header class="max-w-7xl mx-auto mb-12 relative z-50">
+<div class="flex flex-wrap items-center justify-between gap-6 bg-white/80 backdrop-blur-md p-4 rounded-[2.5rem] border-4 border-joy-purple bubbly-shadow">
+<div class="flex items-center gap-4">
+<div class="size-14 bg-joy-yellow rounded-full flex items-center justify-center border-4 border-black rotate-[-10deg] hover:rotate-0 transition-transform">
+<span class="material-symbols-outlined text-black font-black text-3xl">rocket_launch</span>
+</div>
+<a href="dashboard.html" class="text-2xl font-extrabold tracking-tight text-slate-800 no-underline hover:opacity-80 transition-opacity">BrainQuest</a>
+<nav class="hidden lg:flex items-center gap-4 ml-8">
+<a class="px-6 py-2 bg-joy-pink rounded-full font-bold text-slate-800 hover:scale-105 transition-transform" href="challenge.html">My Quests</a>
+<a class="px-6 py-2 hover:bg-joy-blue/30 rounded-full font-bold text-slate-600" href="map.html">Lab</a>
+<a class="px-6 py-2 hover:bg-joy-green/30 rounded-full font-bold text-slate-600" href="insights.html">Achievements</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden md:flex items-center bg-slate-100 rounded-full px-5 py-2 border-2 border-slate-200">
+<span class="material-symbols-outlined text-slate-400">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm w-32 font-bold" placeholder="Find knowledge..." type="text"/>
+</div>
+<div class="size-12 rounded-full border-4 border-joy-green p-1">
+<div class="size-full rounded-full bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAPoHmWowLwejOhs2Z2t_pFumhPIl2wTpYSxB2qnk20InUKvgrq8JRf93bBE13unJiv9_7hRoed_i34bvMarnL3dbPxjz5UDLp7IHbnVuEasyf8nT6P9VdGTEHlYeCRTorAYAGU2HxmoNMXD0Dl-fRf4hiazd-ITxvyKolor-z8_4JJnA0JtXchH9POgg6wz1W5xzgfsElI6vN_Of-yZY8eYKdUP1pj3vFc40W11tMgoL0lfsHrugfsiHK7hqGdD22T54cGKpstijSC');"></div>
+</div>
+</div>
+</div>
+</header>
+<main class="max-w-7xl mx-auto relative">
+<div class="flex flex-col lg:grid lg:grid-cols-12 gap-8 mb-24 items-start">
+<div class="lg:col-span-7 bg-white p-10 md:p-14 rounded-[3rem] border-4 border-black bubbly-shadow collage-rotate-left relative z-20">
+<div class="absolute -top-6 -left-6 size-20 bg-joy-blue rounded-full flex items-center justify-center border-4 border-black animate-bounce">
+<span class="material-symbols-outlined text-3xl font-bold">auto_awesome</span>
+</div>
+<h2 class="text-4xl md:text-6xl font-black text-slate-900 leading-tight mb-6">
+                    Unlock New <span class="text-joy-purple underline decoration-joy-yellow decoration-8">Insights!</span>
+</h2>
+<p class="text-xl font-medium text-slate-600 mb-10 leading-relaxed">
+                    Ready to level up? Turn your boring recordings into epic knowledge maps and start your learning quest today!
+                </p>
+<div class="flex flex-wrap gap-4">
+<button class="px-8 py-5 bg-white border-4 border-black rounded-2xl font-black text-xl hover:bg-slate-50 transition-colors flex items-center gap-3">
+<span class="material-symbols-outlined text-3xl text-joy-pink">smart_display</span>
+                        PASTE LINK
+                    </button>
+</div>
+</div>
+<div class="lg:col-span-5 lg:ml-[-50px] lg:mt-12 relative z-10 w-full">
+<div class="gradient-border bubbly-shadow collage-rotate-right overflow-hidden aspect-[4/3] relative">
+<div class="absolute inset-0 bg-joy-purple opacity-20"></div>
+<div class="size-full bg-white flex items-center justify-center p-8 overflow-hidden">
+<div class="relative w-full h-full flex items-center justify-center">
+<div class="size-64 bg-joy-yellow blob-shape border-4 border-black flex items-center justify-center animate-pulse">
+<span class="material-symbols-outlined text-white text-[140px] drop-shadow-[4px_4px_0px_rgba(0,0,0,1)]">school</span>
+</div>
+<div class="absolute top-0 right-0 size-24 bg-joy-pink border-4 border-black rounded-full flex items-center justify-center rotate-12">
+<span class="material-symbols-outlined text-4xl text-white font-bold">star</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<section class="mb-24 px-4">
+<div class="mb-8">
+<h3 class="text-4xl font-black text-slate-900 mb-2">Your Classroom Resources</h3>
+<p class="text-lg font-medium text-slate-400">Lectures and materials shared by your instructor</p>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+<div class="bg-white border-4 border-black rounded-3xl p-6 bubbly-shadow-sm hover:translate-y-[-4px] transition-transform flex flex-col items-center text-center">
+<div class="size-16 bg-joy-yellow/30 rounded-2xl flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-joy-yellow text-4xl font-bold">play_circle</span>
+</div>
+<h4 class="text-lg font-black text-slate-800 mb-4">Recorded Video Lectures</h4>
+<button class="mt-auto w-full py-3 bg-white border-2 border-black rounded-xl font-extrabold text-sm hover:bg-joy-yellow transition-colors">WATCH NOW</button>
+</div>
+<div class="bg-white border-4 border-black rounded-3xl p-6 bubbly-shadow-sm hover:translate-y-[-4px] transition-transform flex flex-col items-center text-center">
+<div class="size-16 bg-joy-pink/30 rounded-2xl flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-joy-pink text-4xl font-bold">waves</span>
+</div>
+<h4 class="text-lg font-black text-slate-800 mb-4">Class Audio</h4>
+<button class="mt-auto w-full py-3 bg-white border-2 border-black rounded-xl font-extrabold text-sm hover:bg-joy-pink transition-colors">LISTEN</button>
+</div>
+<div class="bg-white border-4 border-black rounded-3xl p-6 bubbly-shadow-sm hover:translate-y-[-4px] transition-transform flex flex-col items-center text-center">
+<div class="size-16 bg-joy-purple/30 rounded-2xl flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-joy-purple text-4xl font-bold">description</span>
+</div>
+<h4 class="text-lg font-black text-slate-800 mb-4">Slides &amp; PDFs</h4>
+<button class="mt-auto w-full py-3 bg-white border-2 border-black rounded-xl font-extrabold text-sm hover:bg-joy-purple hover:text-white transition-colors">OPEN NOTES</button>
+</div>
+<div class="bg-white border-4 border-black rounded-3xl p-6 bubbly-shadow-sm hover:translate-y-[-4px] transition-transform flex flex-col items-center text-center">
+<div class="size-16 bg-joy-blue/30 rounded-2xl flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-joy-blue text-4xl font-bold">folder_copy</span>
+</div>
+<h4 class="text-lg font-black text-slate-800 mb-4">All Resources</h4>
+<button class="mt-auto w-full py-3 bg-white border-2 border-black rounded-xl font-extrabold text-sm hover:bg-joy-blue transition-colors">VIEW ALL</button>
+</div>
+</div>
+</section>
+<div class="mb-12 flex items-end justify-between px-4">
+<div>
+<span class="inline-block px-4 py-1 bg-joy-yellow border-2 border-black font-black text-xs rounded-full mb-2">ACTIVE QUESTS</span>
+<h3 class="text-4xl font-black text-slate-900">Your Learning Adventure</h3>
+</div>
+<button class="hidden md:flex items-center gap-2 font-black text-joy-purple hover:underline text-lg">
+                Full Achievement Library <span class="material-symbols-outlined">arrow_outward</span>
+</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 pb-20">
+<div class="group relative pt-6">
+<div class="absolute top-0 left-10 z-30 bg-black text-white px-4 py-1 rounded-full text-xs font-black rotate-[-5deg]">SYNTHESIZING...</div>
+<div class="bg-white border-4 border-black rounded-[2rem] p-4 bubbly-shadow transition-transform group-hover:-translate-y-2">
+<div class="rounded-2xl overflow-hidden aspect-video mb-6 border-2 border-slate-100 relative">
+<img alt="Quantum Quest" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAj2VBYhAkTuHXCsvDptJR4F1JufgDJLupwRijKX4DnyUU66UxZFcvu_tCZ-_vC0P7QR42ekVREIrsEIINDSJqwUADfZHRjjcz40GY-uuVNocHf9GA5kc2T_BXioxtO8nFCEzJ_NyJLacdt1H_P2dj9C4j8R8KElg0duVlZ2lNSS0kXJqWGGRpq8bCkVKY8sLbQPy7MV09Rs7MIpqj1La3ncXZl2fjpLA8E98lglIB043AP_V2wBNdmgb8uW5YG1IK7CAcb6p27Kai9"/>
+<div class="absolute inset-0 bg-joy-blue/30 flex items-center justify-center">
+<span class="material-symbols-outlined text-6xl text-white drop-shadow-md">biotech</span>
+</div>
+</div>
+<div class="px-2 pb-2">
+<h4 class="text-2xl font-black text-slate-900 mb-3">Quantum Leap 101</h4>
+<div class="flex items-center gap-2 mb-6">
+<div class="flex -space-x-2">
+<div class="size-6 bg-joy-pink rounded-full border-2 border-white"></div>
+<div class="size-6 bg-joy-blue rounded-full border-2 border-white"></div>
+<div class="size-6 bg-joy-yellow rounded-full border-2 border-white"></div>
+</div>
+<span class="text-xs font-black text-slate-400">12 SECRETS UNLOCKED</span>
+</div>
+<button class="w-full py-4 bg-joy-blue rounded-xl border-4 border-black font-black text-slate-900 hover:bg-joy-blue/80 transition-colors">CONTINUE QUEST</button>
+</div>
+</div>
+</div>
+<div class="group relative lg:mt-12">
+<div class="absolute -top-4 -right-4 z-30 bg-joy-green text-white px-4 py-1 rounded-full text-xs font-black rotate-[12deg] border-2 border-black">COMPLETED!</div>
+<div class="bg-white border-4 border-black rounded-[2rem] p-4 bubbly-shadow transition-transform group-hover:rotate-1">
+<div class="rounded-2xl overflow-hidden aspect-video mb-6 border-2 border-slate-100 relative">
+<img alt="Literature Adventure" class="w-full h-full object-cover grayscale opacity-50" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBC2cbC0kbWUnxlHucO2rf7gJG--LWX3dom_HOEhc5gCpUnM3alGAttvMNpxONXdj_PY7Kq3Bd4FCDZQdJZBdJAoLZWTsrBdjslbuNHdXVrB1zcM-8ZnXfqOPGGn-EPLxBA8HO1z1S_KD3f-tHgwZ8XyDjwlPDHH74Cs05Qn_29GQTSKN8qW6xup1wwztG16C0YA0J0EMEttHtR-lblKQ4OEaK06ChB9DIvy3QdLsvljHy10tz_fp5kPZOqgyWrRbACEB4KocZOswo-"/>
+<div class="absolute inset-0 bg-joy-yellow/40 flex items-center justify-center">
+<span class="material-symbols-outlined text-6xl text-white drop-shadow-md">menu_book</span>
+</div>
+</div>
+<div class="px-2 pb-2">
+<h4 class="text-2xl font-black text-slate-900 mb-3">Modernist Myths</h4>
+<div class="flex items-center gap-2 mb-6">
+<span class="material-symbols-outlined text-joy-green font-black">verified</span>
+<span class="text-xs font-black text-slate-500 uppercase tracking-widest">Mastery Achieved</span>
+</div>
+<div class="flex gap-3">
+<button class="flex-1 py-4 bg-slate-100 rounded-xl border-2 border-slate-200 font-black text-slate-600 hover:bg-white hover:border-black transition-all">REVIEW MAP</button>
+<button class="size-14 bg-joy-pink rounded-xl border-4 border-black flex items-center justify-center hover:scale-105">
+<span class="material-symbols-outlined font-black">ios_share</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<div class="group relative pt-2 lg:pt-0">
+<div class="bg-white border-4 border-black rounded-[2rem] p-4 bubbly-shadow transition-transform group-hover:scale-[1.02]">
+<div class="rounded-2xl overflow-hidden aspect-video mb-6 border-2 border-slate-100 relative">
+<img alt="Bio Discovery" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCDPNyjkN20YjT_68pItK14Y5D6XU3xOjYeCRg0ikC4b7mYBrbAQnUEbF2CxIM2Xg8lfkAf4fkjKGyIOjDuAcW2Xsy3i9j48yoj_lwZS8thkrPHgdRM8b8WVSM2Xt2FEll1tisjZqdnn9Sw7QmjPQ4qGRKkV14Hm4gBGqbvRlN7nrFtqUZcxiloA_VEZ7UE0owZjUp5PVjOE_uNitymI_Eg-xxz8sAkcUlEJ34kfLxG9eAGPGFVy-TtERUIK53h1aqN8qyfd3_Ns2aG"/>
+<div class="absolute inset-0 bg-joy-green/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-6xl text-white drop-shadow-md">microbiology</span>
+</div>
+</div>
+<div class="px-2 pb-2">
+<h4 class="text-2xl font-black text-slate-900 mb-3">Cell City Secrets</h4>
+<div class="bg-slate-100 h-2 rounded-full w-full mb-4 overflow-hidden border border-slate-200">
+<div class="bg-joy-purple h-full w-[65%]"></div>
+</div>
+<div class="flex items-center justify-between mb-6">
+<span class="text-[10px] font-black text-slate-400">QUEST PROGRESS</span>
+<span class="text-[10px] font-black text-joy-purple">65%</span>
+</div>
+<button class="w-full py-4 bg-joy-purple rounded-xl border-4 border-black font-black text-white hover:brightness-110 transition-all">EXPLORE NOW</button>
+</div>
+</div>
+</div>
+</div>
+<footer class="mt-12 mb-8 p-10 bg-slate-900 rounded-[3rem] text-center relative overflow-hidden">
+<div class="absolute top-0 left-0 w-full h-full opacity-10 pointer-events-none" style="background-image: radial-gradient(circle, #fff 1px, transparent 1px); background-size: 30px 30px;"></div>
+<div class="relative z-10 flex flex-col items-center gap-6">
+<div class="flex items-center gap-4 bg-white/10 px-6 py-2 rounded-full">
+<div class="size-3 bg-joy-green rounded-full animate-pulse"></div>
+<span class="text-white font-bold text-sm tracking-widest uppercase">AI Explorer v2.4.0 • System Happy</span>
+</div>
+<p class="text-slate-400 font-medium max-w-lg">
+                    You've gained 2,400 Knowledge XP this week! Keep going, explorer. Every class is a new adventure waiting to be mapped.
+                </p>
+</div>
+</footer>
+</main>
+<button class="fixed bottom-10 right-10 size-20 bg-joy-yellow text-black border-4 border-black rounded-full shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] flex items-center justify-center hover:translate-y-[-4px] hover:shadow-[10px_10px_0px_0px_rgba(0,0,0,1)] transition-all z-[100] group">
+<span class="material-symbols-outlined text-5xl font-black group-hover:rotate-90 transition-transform">add</span>
+</button>
+
+</body></html>
